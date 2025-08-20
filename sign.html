@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bar-B-Q Sign Generator</title>
+    <script>
+    function makeSign() {
+        // Read input values
+        const l1 = encodeURIComponent(document.getElementById("l1").value);
+        const l2 = encodeURIComponent(document.getElementById("l2").value);
+        const l3 = encodeURIComponent(document.getElementById("l3").value);
+        const l4 = encodeURIComponent(document.getElementById("l4").value);
+
+        // Build sign.php request URL
+        const url = "sign.php?l1=" + l1 + "&l2=" + l2 + "&l3=" + l3 + "&l4=" + l4;
+
+        // Update the preview image (forces reload each time by adding a cache-buster)
+        document.getElementById("signPreview").src = url + "&t=" + Date.now();
+    }
+    </script>
+</head>
+<body>
+    <h1>Make Your Own Bar-B-Q Sign</h1>
+
+    <!-- Preview -->
+    <img id="signPreview" src="img/sign.jpg" alt="Your Sign" 
+         style="max-width:600px; display:block; margin-bottom:20px;">
+
+    <p>Supported characters: A-Z0-9,.?!-+=/\^'$:;&*@%#><()£€</p>
+
+    <!-- No <form>, just inputs -->
+    <p>Line 1 <input type="text" id="l1"></p>
+    <p>Line 2 <input type="text" id="l2"></p>
+    <p>Line 3 <input type="text" id="l3"></p>
+    <p>Line 4 <input type="text" id="l4"></p>
+
+    <!-- Important: type="button" -->
+    <button type="button" class="btn" onclick="makeSign()">Make my sign</button>
+
+    <p>Inspired by (C) Atom Smasher</p>
+    <p>No signs were harmed in the making of this website.</p>
+</body>
+</html>
